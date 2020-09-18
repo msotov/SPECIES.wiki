@@ -20,15 +20,15 @@ These files contain additional information for SPECIES. They are described as fo
 
 1. **file params**: This file contains information about the atmospheric parameters, as well as broadening, macroturbulence and rotational velocities. You can specify initial values for the parameters, and whether you want to keep that value uncharged through the computation of not. The file must have a header with the names of the columns, and each column has to be separated by spaces or tabs. They are as follow:
 
-* `Starname`: `Starname_inst`, with `inst` is the instrument used to obtain the spectra.
-* `hold`: Name (or list of names) of the parameters you wish to hold to a certain value during the computation. The names have to be comma-limited and with no spaces in between. Accepted names are `temperature`, `metallicity`, `pressure`, and `velocity`.
-* `T`, `logg`, `met`, `micro`, `vsini`, `vmac`: The values can follow three different formats: 1) only value, 2) value plus uncertainty, in which case for quantities have to be comma-separated and with no spaces in between, or 3) `no`, in which case no initial value is given. For this last case, make sure that the quantity in not included in the `hold` string.
+> * `Starname`: `Starname_inst`, with `inst` is the instrument used to obtain the spectra.
+> * `hold`: Name (or list of names) of the parameters you wish to hold to a certain value during the computation. The names have to be comma-limited and with no spaces in between. Accepted names are `temperature`, `metallicity`, `pressure`, and `velocity`.
+> * `T`, `logg`, `met`, `micro`, `vsini`, `vmac`: The values can follow three different formats: 1) only value, 2) value plus uncertainty, in which case for quantities have to be comma-separated and with no spaces in between, or 3) `no`, in which case no initial value is given. For this last case, make sure that the quantity in not included in the `hold` string.
 
-For example:
-```
-Starname    hold                     T       logg   met    micro   vsini        vmac
-HD55_harps  temperature,metallicity  4760.1  no     -0.72  1.123   1.38,0.44    2.33,0.54 
-```
+> > For example:
+> > ```
+> > Starname    hold                     T       logg   met    micro   vsini        vmac
+> > HD55_harps  temperature,metallicity  4760.1  no     -0.72  1.123   1.38,0.44    2.33,0.54 
+> > ```
 
 
 \item \textbf{file with boundaries}: File with the ranges accepted for the atmospheric parameters. The file must have a header with the names of the columns, and each column has to be separated by spaces or tabs. They are as follow:
