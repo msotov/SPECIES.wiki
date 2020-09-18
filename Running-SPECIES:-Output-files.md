@@ -1,78 +1,57 @@
-\section{Spectral files}
+## Spectral files
 
 These are the files that involve working with the spectra alone, before computing the equivalent width for the spectral lines.
 
-\begin{enumerate}
-\item Combined spectra: These are the files created when it is necessary for SPECIES to combine spectral orders into only one spectrum. This is done for the feros, uves, and hires data. For the case of FEROS, the combined spectra will still be called \verb+starname_feros_orders.fits+, and the original file will adopt the name\\ 
-\verb+starname_feros_orders_original.fits+. For UVES and HIRES, the combined spectra will be called \verb+starname_uves.fits+ and \verb+starname_hires.fits+, respectively. These files will be stored in the \verb+Spectra/+ directory.
+* Combined spectra: These files can be created when the `-make1D` option is used. They will be corrected to restframe. They will be stored in the `Spectra/` directory, under the name `starname_inst_res_1d.fits`.
 
-\item Restframe spectra: This is the spectra corrected to restframe, and corresponds to the input given to ARES. The velocity correction to apply is computed by performing a cross-correlation function (CCF) between the spectra and a binary mask, consisting on all the lines between 5500 and 6050\AA, for the G2 spectral type mask. The files are called \verb+starname_inst_res.fits+, and are stored in the \verb+Spectra/+ directory.
+* Restframe spectra: This is the spectra corrected to restframe, and corresponds to the input used for the equivalent width computation. The velocity correction to apply is computed by performing a cross-correlation function (CCF) between the spectra and a binary mask, consisting on all the lines between 5500 and 6050 A, for the G2 spectral type mask. The files are called `starname_inst_res.fits`, and are stored in the `Spectra/`.
 
-\item Plot CCF: These plots show the CCF between the spectra and the binary mask, used to correct the spectra to restframe. The top panel shows three spectral lines (6021.8, 6024.06 and 6027.06 \AA) with its position in the original spectra (grey), and in the corrected spectra (black), along with three vertical lines representing the correct restframe position (red). The bottom panel show the corresponding CCF, with its computed velocity. They are stored in \verb+Spectra/plots_ccf/+
+* Plot CCF: These plots show the CCF between the spectra and the binary mask, used to correct the spectra to restframe. The top panel shows three spectral lines (6021.8, 6024.06 and 6027.06 A) with its position in the original spectra (grey), and in the corrected spectra (black), along with three vertical lines representing the correct restframe position (red). The bottom panel show the corresponding CCF, with its computed velocity. They are stored in `Spectra/plots_ccf/`.
 
-\item Plot lines: These plots show four spectral lines (6021.8, 6024.06, 6027.06 and 6562.8 \AA) in the restframe-corrected spectrum, along with red lines corresponding to their restframe position. They are stored in \verb+Spectra/plots_fit/+
+* Plot lines: These plots show four spectral lines (6021.8, 6024.06, 6027.06 and 6562.8 A) in the restframe-corrected spectrum, along with red lines corresponding to their restframe position. They are stored in `Spectra/plots_fit/`.
 
-\end{enumerate}
+## Equivalent width files
 
-\section{Equivalent width files}
+These are the files produced by the EWComputation module, with the equivalent width (EW) information.
 
-These are the files produced by ARES, with the equivalent width (EW) information.
-
-\begin{enumerate}
-\item EW for the iron lines: File with the fit parameters and EW for the iron lines from the file \verb+linelist.dat+. They are called \verb+starname_inst.ares+, and are stored in \verb+EW/+.
+* EW for the iron lines: File with the EWs for the iron lines (default file with the linelist is `Spectra/linelist.dat`, otherwise specified using the `-linelist` option). The files contains five columns: `Wavelength`, `EW`, `EW_50`, `EW_84_50`, `EW_50_16`. The last three columns are taken from the distribution of equivalent widths, and correspond to the median, 84th percentile - 50th, and 50th-16th percentile (more information can be found in Soto et al. 2020). The files are called `starname_inst.txt`, and are stored in `EW/`.
  
-\item EW for the atomic abundances: File with the fit parameters and EW for the spectral lines from the file \verb+lines_ab.dat+, which are used to compute the abundance of several elements. They are called \verb+starname_inst_ab.ares+, and are stored in \verb+EW/+.
+* EW for the atomic abundances: File with the EWs for the spectral lines from the abundances linelist (default file is `Spectra/lines_ab.dat`, otherwise specified using the `-linelist_ab` option). They follow the same format as the file for the iron lines, and are stored in `EW/starname_inst_ab.txt`. file 
 
-\item Plot spectra: Plots of the 1D spectra for each star, with red lines showing the position of the lines used to obtain the EW. The inset shows the position of the H-alpha line. They are stored in the directory \verb+EW/plots_spectra/+
+* Fit plots: Plots of the fits made to each line. Each panel will be composed of two panels, with the top one showing the continuum fit and the points used to estimate the continuum, and the bottom showing the line fit. The estimated EW, and Gaussian parameters estimated for each line are given in the text. Generated only if the `-plotEW` option is used, and are stored in `EW/plots_EW/`.
 
-\end{enumerate}
+* Error plots: Plots of the EW distribution obtained when changing the fit parameters according to their respective uncertainties. Generated only if the `-plotEW` option is used, and are stored in `EW/plots_EW/`.
 
-\section{Debugging files}
+## Debugging files
 
-These files describe each step of the parameters computation. They are useful for the cases when there is a problem with the code, and one wants to know in which part of the computation it happened. SPECIES is intended to be completely automatic, therefore it is possible to follow the computation for each star by studying the debugging files. These are stored in \verb+debugging_files/+
+These files describe each step of the parameters computation. They are useful for the cases when there is a problem with the code, and one wants to know in which part of the computation it happened. SPECIES is intended to be completely automatic, therefore it is possible to follow the computation for each star by studying the debugging files. These are stored in `debugging_files/`.
 
-\section{MOOG}
-These files correspond to the MOOG output, when assuming an atmospheric model with the correct parameters. They correspond to:
+## MOOG
 
-\begin{enumerate}
-\item \verb+output/MOOG_output_files/starname_inst_out.test+
-\item \verb+output/MOOG_output_files/starname_inst.test+
-\item \verb+output/MOOG_output_files/starname_inst_ab_out.test+ 
-\item \verb+output/MOOG_output_files/starname_inst_ab.test+
-\end{enumerate}
+These files correspond to the MOOG output, when assuming an atmospheric model with the correct parameters. These are: 
 
-\section{Rotational and macroturbulent velocity}
+* `output/MOOG_output_files/starname_inst_out.test`
+* `output/MOOG_output_files/starname_inst_ab_out.test` 
 
-These are plots created during the computation of the rotational and macroturbulent velocity. They are located in \verb+plots_broadening/+.
+A plot showing the correlations between the iron abundance, excitation potential, and reduced equivalent width, and the difference between the abundances of FeI and FeII, is also generated and is stored in `output/MOOG_output_files/starname_inst.pdf`.
 
-\begin{enumerate}
-\item \verb+starname_inst_a_vsini.pdf+: Shows the change of $S$ with the abundance (left panels) and rotational velocity (right panels). Each line represents a different line.
+## Rotational and macroturbulent velocity
 
-\item \verb+starname_inst_vsini_new.pdf+: The the line fits, created with the final values for $v\sin i$ and $v_{mac}$. The panels with red background are the lines that were not included in the final values, due to them not representing a good fit to the observed line.
+These are plots created during the computation of the rotational and macroturbulent velocity. They are located in `plots_broadening/`.
 
-\item \verb+starname_inst_vsini_paper.pdf+: Combination of the two previous files, for the purposes of including it in a publication.
-\end{enumerate}
+* `starname_inst_a_vsini.pdf`: Shows the change of `S` with the abundance (left panels) and rotational velocity (right panels). Each line represents a different line.
+
+* `starname_inst_vsini_new.pdf`: The the line fits, created with the final values for vsini and vmac. The panels with red background are the lines that were not included in the final values, due to them not representing a good fit to the observed line.
+
+* `starname_inst_vsini_paper.pdf`: Combination of the two previous files, for the purposes of including it in a publication.
 
 For a better understanding of the quantities being plotted please refer to the project paper.
 
-\iffalse
-These files correspond to plots created during the computation of the broadening velocity, along with the macroturbulence and rotational velocities. They are all stored in \verb+output/plots_broadening/+
+## Physical parameters computation
 
-\begin{enumerate}
-\item Plots broadening: This plot consist of three panels. The top one showns the CCF between our restframe spectra and a binary mask, which is selected using the computed temperature. The middle panel is the Fourier Transform performed on the CCF, and the vertical blue line represents the frequency in which the first minimum is reached. The bottom panel shows an histogram the broadening velocity computed for each line of the spectra, after applying a Fourier Transform to the line. The red line shows the Gaussian fit found to the distribution, with its parameters ($\mu$, $\sigma$) listed.
+These are files produced during the computation of the physical parameters through isochrone interpolation.
 
-\item Plots macroturbulence and rotational velocities: These plots show the probable values of the rotational and macroturbulence velocities, given the broadening velocity found previously. The colormap represents $1/dif$, with $dif$ the difference between $v_{mac}^2$ + $v\sin i^2$ and $v_{broad}^2$ for each set of $v_{mac}$ and $v\sin i$ in the grid. The white point is the final estimate for the velocities. These files are stored in\\
-\verb+output/plots_broadening/starname_inst_vsini.pdf+
-\end{enumerate}
-\fi
-
-\section{Mass and age calculation}
-
-These are files produced during the computation of the mass, age, and photometric logg.
-
-\begin{enumerate}
-\item Chain files: These files contain the chains performed to obtain the mass, age and photometric logg. Before performing new chains, SPECIES looks for these files and uses the already computed information. The files are in\\
-\verb+dotter_isochrones/starname_inst_samples.h5+
+* Chain files: These files contain the model chains obtained from the isochrone interpolation. They're usually rewritten each time SPECIES is run for a certain star, unless the `-mass_from_file` option is used, in which case the model is read from them. The files stored in `isochrones/starname_inst_samples.h5`.
 
 \item plots CMD + distribution: These plots show the position of the star in the logg vs $T_{eff}$ diagram, using the values already computed by SPECIES. The lines represent isochrones with the same metallicity as our star, but with different masses. The black line is the isochrone corresponding to the mass obtained in SPECIES. The other panels show the distribution of mass, age, and photometric logg obtained. These plots are found in \verb+dotter_isochrones/plots/starname_inst_CMD_dist.pdf+
 
@@ -81,7 +60,7 @@ These are files produced during the computation of the mass, age, and photometri
 \end{enumerate}
 
 
-\section{Final output}
+## Final output
 
 This file contains the final values for the parameters computed by SPECIES. It can be found in the \verb+output/+ directory, under the name and extension provided by the user. It has the following columns:
 
@@ -122,7 +101,7 @@ This file contains the final values for the parameters computed by SPECIES. It c
 \item[67.] \verb+err_T2+
 \end{enumerate}
 
-\section{Temporary files}
+## Temporary files
 
 These are files created and used by SPECIES during the computation of the parameters, but should be deleted once the final results have been found. These are:
 
