@@ -24,43 +24,36 @@ These files contain additional information for SPECIES. They are described as fo
 > * `hold`: Name (or list of names) of the parameters you wish to hold to a certain value during the computation. The names have to be comma-limited and with no spaces in between. Accepted names are `temperature`, `metallicity`, `pressure`, and `velocity`.
 > * `T`, `logg`, `met`, `micro`, `vsini`, `vmac`: The values can follow three different formats: 1) only value, 2) value plus uncertainty, in which case for quantities have to be comma-separated and with no spaces in between, or 3) `no`, in which case no initial value is given. For this last case, make sure that the quantity in not included in the `hold` string.
 
-> > For example:
-> > ```
-> > Starname    hold                     T       logg   met    micro   vsini        vmac
-> > HD55_harps  temperature,metallicity  4760.1  no     -0.72  1.123   1.38,0.44    2.33,0.54 
-> > ```
+> Example:
+> ```
+> Starname    hold                     T       logg   met    micro   vsini        vmac
+> HD55_harps  temperature,metallicity  4760.1  no     -0.72  1.123   1.38,0.44    2.33,0.54 
+> ```
 
 
-\item \textbf{file with boundaries}: File with the ranges accepted for the atmospheric parameters. The file must have a header with the names of the columns, and each column has to be separated by spaces or tabs. They are as follow:
+2. **file with boundaries**: File with the ranges accepted for the atmospheric parameters. The file must have a header with the names of the columns (`Starname`, `temperature`, `metallicity`, `gravity`, and `velocity`), and each column has to be separated by spaces or tabs. For each parameters, the upper and lower boundaries have to be given, separated by a comma. If no boundaries are given, replace it with `no`.
 
-\begin{enumerate}
-\item \verb+Starname+: \verb+Starname_inst+, with \verb+inst+ is the instrument used to obtain the spectra.
-\item \verb+temperature+: Minimum and maximum accepted values for the temperature, separated by commas. If none is given, replace it with \verb+no+.
-\item \verb+metallicity+: Minimum and maximum accepted values for the metallicity, separated by commas. If none is given, replace it with \verb+no+.
-\item \verb+gravity+: Minimum and maximum accepted values for the surface gravity, separated by commas. If none is given, replace it with \verb+no+.
-\item \verb+velocity+: Minimum and maximum accepted values for the microturbulence velocity, separated by commas. If none is given, replace it with \verb+no+.
-\end{enumerate}
+> Example:
 
-For example:
+> ```
+> Starname  temperature  metallicity  gravity  velocity
+> NG021676  no           no           4.0,5.0  no
+> ```
 
-\begin{lstlisting}
-Starname  temperature  metallicity  gravity  velocity
-NG021676  no           no           4.0,5.0  no
-\end{lstlisting}
+3. **file colors**: File with photometric information for each star. The file must have a header with the names of the columns, and each column has to be separated by spaces or tabs. They are as follow:
 
-\item \textbf{file colors}: File with photometric information for each star. The file must have a header with the names of the columns, and each column has to be separated by spaces or tabs. They are as follow:
+> * `Starname`: Name of the star, without the instrument.
+> * `Extinction`: Whether the extinction for each magnitude is computed. In that case, you must specify `RA`, `DEC`, and `Parallax`.
+> * Apparent magnitudes: Magnitude in several bands for each star. If no magnitude is known, replace it with `no`. Magnitudes are: `B`, `V`, `R`, `I`, `J`, `H`, `K`, `Bt`, `Vt`, `b`, and `y`.
+> * `Parallax`: value and uncertainty, in mas, separated by a comma.
+> * `RA` and `DEC`: in degrees.
+> * `pmRA` and `pmDEC`: Proper motion of the star, in `mas/yr`. With value and uncertainty, separated by a comma.
 
-\begin{enumerate}
-\item \verb+Starname+: Name of the star, without the instrument.
-\item Apparent magnitudes: Magnitude in several bands for each star. If no magnitude is known, replace it with \verb+no+. Magnitudes are: $B$, $V$, $R$, $I$,  $J$, $H$, $K$, $B_t$, $V_t$, $b$, $y$.
-\end{enumerate}
+> Example:
 
-For example:
+> ```
+> Starname  Extinction  B      V      R   I   J      H      K       Bt  Vt  b   y   Parallax       RA           DEC          pmRA           pmDEC
+> HIP19483  no          6.383  5.442  no  no  4.128  3.588  3.516   no  no  no  no  9.1010,0.1059  62.59383306  -6.923825    -0.091,0.135   -11.616,0.083
+> ```
 
-\begin{lstlisting}
-Starname	B	V	R	I	J	H	K	Bt	Vt	b	y
-star01	12.19	11.60	no	no	10.51	10.27	10.22	no	no	no	no
-\end{lstlisting}
-
-\item \textbf{file coords}: File with coordinates for each star, in \verb+deg+. The columns are \verb+Starname+, \verb+RA+, and \verb+DEC+, all separated by spaces or tabs. The file header must include the name of the columns.
-\end{itemize}
+4. **file coords**: File with coordinates for each star, in `deg`. The columns are `Starname`, `RA`, and `DEC`, all separated by spaces or tabs. The file header must include the name of the columns.
