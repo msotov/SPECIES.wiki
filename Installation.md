@@ -2,7 +2,7 @@ SPECIES is currently hosted on GitHub, and in order to install it you just need 
 
 ## Contents
 
-Before installing SPECIES, make sure all the necessary files and folders are included. The files are: `SPECIES.py`, `Atmos.py`, `AtmosGrid.py`, `AtmosInterpol.py`, `CalcBroadening.py`, `CalcErrors_new.py`, `CalcErrorsGiant_new.py`, `CalcParams.py`, `Ccf.py`, `PhotometricRelations_class.py`, `FindIsochrones.py`, `Instruments.py`, and `Spectra.py`.
+Before installing SPECIES, make sure all the necessary files and folders are included. The files are: `SPECIES.py`, `Atmos.py`, `AtmosGrid.py`, `AtmosInterpol.py`, `CalcBroadening.py`, `CalcErrors_new.py`, `CalcErrorsGiant_new.py`, `CalcParams.py`, `Ccf.py`, `EWComputation.py`, `PhotometricRelations_class.py`, `FindIsochrones.py`, `Instruments.py`, and `Spectra.py`.
 
 The folders, and its contents, are:
 
