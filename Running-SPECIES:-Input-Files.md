@@ -18,28 +18,17 @@ SPECIES currently accepts spectra from several instruments, mainly HARPS, FEROS,
 
 These files contain additional information for SPECIES. They are described as follows:
 
-* **file params**: This file contains information about the atmospheric parameters, as well as broadening, macroturbulence and rotational velocities. You can specify initial values for the parameters, and whether you want to keep that value uncharged through the computation of not. The file must have a header with the names of the columns, and each column has to be separated by spaces or tabs. They are as follow:
+1. **file params**: This file contains information about the atmospheric parameters, as well as broadening, macroturbulence and rotational velocities. You can specify initial values for the parameters, and whether you want to keep that value uncharged through the computation of not. The file must have a header with the names of the columns, and each column has to be separated by spaces or tabs. They are as follow:
 
-\begin{enumerate}
-\item \verb+Starname+: \verb+Starname_inst+, with \verb+inst+ is the instrument used to obtain the spectra.
-\item \verb+hold+: Name (or list of names) of the parameters you wish to hold to a certain value during the computation. The names have to be comma-limited and with no spaces in between. Accepted names are \verb+temperature+, \verb+metallicity+, \verb+pressure+, and \verb+velocity+.
-\item \verb+T+: value for the temperature. If \verb+temperature+ is not in hold, then this will be taken as the initial value. If none if given, replace the number with \verb+no+.
-\item\verb+ logg+: value for the surface gravity. If \verb+pressure+ is not in hold, then this will be taken as the initial value. If none if given, replace the number with \verb+no+.
-\item \verb+met+: value for the metallicity. If \verb+metallicity+ is not in hold, then this will be taken as the initial value. If none if given, replace the number with \verb+no+.
-\item \verb+micro+: value for the microturbulence velocity. If \verb+velocity+ is not in hold, then this will be taken as the initial value. If none if given, replace the number with \verb+no+.
-\item \verb+broadening+: no longer used, replace with \verb+no+.
-\item \verb+err_broad+: no longer used, replace with \verb+no+.
-\item \verb+vsini+: value for the rotational velocity. If none is given, replace the number with \verb+no+.
-\item \verb+err_vsini+: error for the rotational velocity. If none is given, replace the number with \verb+no+.
-\item \verb+vmac+: value for the macroturbulence velocity. If none is given, replace the number with \verb+no+.
-\item \verb+err_vmac+: error for the macroturbulence velocity. If none is given, replace the number with \verb+no+.
-\end{enumerate}
+* `Starname`: `Starname_inst`, with `inst` is the instrument used to obtain the spectra.
+* `hold`: Name (or list of names) of the parameters you wish to hold to a certain value during the computation. The names have to be comma-limited and with no spaces in between. Accepted names are `temperature`, `metallicity`, `pressure`, and `velocity`.
+* `T`, `logg`, `met`, `micro`, `vsini`, `vmac`: The values can follow three different formats: 1) only value, 2) value plus uncertainty, in which case for quantities have to be comma-separated and with no spaces in between, or 3) `no`, in which case no initial value is given. For this last case, make sure that the quantity in not included in the `hold` string.
 
 For example:
-\begin{lstlisting}
-Starname    hold                     T       logg met    micro  broadening   err_broad    vsini   err_vsini  vmac  err_vmac 
-HD55_harps  temperature,metallicity  4760.1  no   -0.72  1.123        no         no         1.38    0.44       2.33  0.54 
-\end{lstlisting}
+```
+Starname    hold                     T       logg   met    micro   vsini        vmac
+HD55_harps  temperature,metallicity  4760.1  no     -0.72  1.123   1.38,0.44    2.33,0.54 
+```
 
 
 \item \textbf{file with boundaries}: File with the ranges accepted for the atmospheric parameters. The file must have a header with the names of the columns, and each column has to be separated by spaces or tabs. They are as follow:
