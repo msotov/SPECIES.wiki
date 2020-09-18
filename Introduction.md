@@ -1,5 +1,3 @@
-# Welcome to the SPECIES wiki!
-
 SPECIES is a code written mostly in Python, that computes stellar parameters from high resolution echelle spectra. 
 The code measures the equivalent width of the given spectra (more details on the accepted spectra in the input files section), and solves the local thermodynamic equilibrium equation for a set of temperature, metallicity, surface gravity and microturbulent velocity. It then uses those values to compute the macroturbulent and rotational velocities, and the physical parameters (like mass and age, among others), as well as their respective uncertainties.
 
