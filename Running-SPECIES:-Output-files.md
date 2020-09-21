@@ -53,53 +53,32 @@ These are files produced during the computation of the physical parameters throu
 
 * Chain files: These files contain the model chains obtained from the isochrone interpolation. They're usually rewritten each time SPECIES is run for a certain star, unless the `-mass_from_file` option is used, in which case the model is read from them. The files stored in `isochrones/starname_inst_samples.h5`.
 
-\item plots CMD + distribution: These plots show the position of the star in the logg vs $T_{eff}$ diagram, using the values already computed by SPECIES. The lines represent isochrones with the same metallicity as our star, but with different masses. The black line is the isochrone corresponding to the mass obtained in SPECIES. The other panels show the distribution of mass, age, and photometric logg obtained. These plots are found in \verb+dotter_isochrones/plots/starname_inst_CMD_dist.pdf+
+* Distribution plots: These plots show the final distribution for the parameters in the isochrone models, after doing the interpolation, along with their correlations between each other. Three plots are generated here: 1) `corner_derived` showing `Teff`, `logg`, `age`, `mass`, `radius`, `distance`, `eep`, and `logL`, 2) `corner_physical` showing `mass`, `radius`, `age`, `Teff`, `logg`, `feh`, `distance`, `AV`, and 3) `corner_observed` showing the distribution of the input parameters to the model. Blue lines mark the input values. All the plots are located in `isochrones/plots/starname_inst_{corner_derived, corner_physical, corner_observed}.pdf`.
 
-\item plots distribution: These plots show the distribution of mass, age and photometric logg found by SPECIES. The blue lines are the median for each distribution. The correlation between each quantity is also shown. These plots are found in \verb+dotter_isochrones/plots/starname_inst_mass_age.pdf+
-
-\end{enumerate}
-
+* H-R plot: Shows the H-R diagram obtained for each star, based on the isochrone interpolation results. The color line represents the most probable model, with the gray lines representing other models obtained from the distribution of the parameters. These plots are located in `isochrones/plots/starname_inst_isochrones.pdf`.
 
 ## Final output
 
-This file contains the final values for the parameters computed by SPECIES. It can be found in the \verb+output/+ directory, under the name and extension provided by the user. It has the following columns:
+Files containing the final values (and uncertainties) for the parameters computed by SPECIES. They can be found in the `output/` directory. If the `ascii` format is chosen (by using the `-output_format={Both, ASCII}`) then two files will be created: 1) summary file with only a few columns (named `output_name.dat`), and 2) the full output with all the columns (named `output_name_full.dat`).
 
-\begin{enumerate}
-\item \verb+Starname+
-\item \verb+Instrument+
-\item \verb+[Fe/H]+
-\item \verb+err_[Fe/H]+
-\item \verb+Temperature+
-\item \verb+err_T+
-\item \verb+logg+
-\item \verb+err_logg+
-\item \verb+vt+
-\item \verb+err_vt+
-\item \verb+nFeI+
-\item \verb+nFeII+
-\item \verb+exception+
-\item \verb+vsini+
-\item \verb+err_vsini+
-\item \verb+vmac+
-\item \verb+err_vmac+
-\item[18-51.] \verb+[M/H]+, \verb+e_[M/H]+, \verb+nM+
-\item[52.] \verb+exception_Fe+
-\item[53.] \verb+exception_Ti+
-\item[54.] \verb+[FeI/H]+
-\item[55.] \verb+[FeII/H]+
-\item[56.] \verb+Mass+
-\item[57.] \verb+err_mass+
-\item[58.] \verb+Age+
-\item[59.] \verb+err_age+
-\item[60.] \verb+Photo_logg+
-\item[61.] \verb+err_photo_logg+
-\item[62.] \verb+Radius+
-\item[63.] \verb+err_radius+
-\item[64.] \verb+use_Tc+
-\item[65.] \verb+use_vt+
-\item[66.] \verb+err_vt2+
-\item[67.] \verb+err_T2+
-\end{enumerate}
+ Starname  Instrument       RV    [Fe/H]  err_[Fe/H]  Temperature  err_T   logg  err_logg     vt  err_vt  nFeI  nFeII  exception  vsini  err_vsini   vmac  err_vmac      Mass  err_mass1  err_mass2       Age  err_age1  err_age2  iso_logg  err_iso_logg1  err_iso_logg2    Radius  err_radius1  err_radius2      logL  err_logL1  err_logL2   eep  err_eep1  err_eep2  P_preMS   P_MS  P_RGB   P_HB  P_postHB  use_Tc  use_vt  use_iso_logg  err_vt2  err_T2  T_photo  err_T_photo  T_photo_relation     Av
+
+The output parameters are (*italic names* refer to the columns included in the summary ascii file):
+* *`Starname`*
+* *`Instrument`*
+* `RV`: Radial velocity used to correct the spectrum to restframe (in km/s).
+* *`[Fe/H]`*, *`Temperature`*, *`logg`* and `vt`: Atmospheric parameters (plus their uncertainties) estimated from the equivalent widths of FeI and FeII. 
+* `nFeI` and `nFeII`: Number of iron lines (neutral and ionized) used in the atmospheric parameter computation.
+* *`exception`*: 1 or 2. Flag indicating if the atmospheric parameters were correctly estimated (1) or not convergence was reached (2). If exception is 2, the estimation of the physical parameter, and rotational and macroturbulence velocity won't be performed.
+* *`vsini`* and `vmac`: Rotational and macroturbulence velocity (plus their uncertainties) in km/s.
+* *`Mass`*, `Age`, `iso_logg`, `Radius`, *`logL`*, `eep`: Physical parameters, representing the median value of each distribution. For each value, the upper (`err_parameter1`) and lower (`err_parameter2`) uncertainties, obtained from the parameter distributions, are also given. For the definition of the `eep` parameter, please refer to Soto et al. 2020. `Mass`, `Radius`, and `logL` are given in solar units. `Age` is in `Gyr` units.
+* `P_preMS`, `P_MS`, `P_RGB`, `P_HB`, `P_postHB`: Probability of the star being in the pre-main sequence, main sequence, red giant branch, horizontal branch (or red clump), and post horizontal branch, respectively. For more details, please refer to Soto et al. 2020.
+* *`use_Tc`*, *`use_vt`*, *`use_iso_logg`*: Indicates whether the temperature from photometry, a set value for the microturbulence, or the isochrone-derived logg were used for the computation of the atmospheric parameters. 
+* `T_photo`, `err_T_photo`, `T_photo_relation`: Temperature obtained from photometric relations, and the relation used.
+* `Av`: Extinction estimated for the star.
+* `El`, `e_El`, `nEl`: Abundances for each individual element `El`, and number of lines used for the computation. These columns are not generated if the `-no_abundance` key was used, or if no appropriate line list was given.
+
+It is also possible to choose the columns to output using the `-columns` option.
 
 ## Temporary files
 
