@@ -61,8 +61,6 @@ These are files produced during the computation of the physical parameters throu
 
 Files containing the final values (and uncertainties) for the parameters computed by SPECIES. They can be found in the `output/` directory. If the `ascii` format is chosen (by using the `-output_format={Both, ASCII}`) then two files will be created: 1) summary file with only a few columns (named `output_name.dat`), and 2) the full output with all the columns (named `output_name_full.dat`).
 
- Starname  Instrument       RV    [Fe/H]  err_[Fe/H]  Temperature  err_T   logg  err_logg     vt  err_vt  nFeI  nFeII  exception  vsini  err_vsini   vmac  err_vmac      Mass  err_mass1  err_mass2       Age  err_age1  err_age2  iso_logg  err_iso_logg1  err_iso_logg2    Radius  err_radius1  err_radius2      logL  err_logL1  err_logL2   eep  err_eep1  err_eep2  P_preMS   P_MS  P_RGB   P_HB  P_postHB  use_Tc  use_vt  use_iso_logg  err_vt2  err_T2  T_photo  err_T_photo  T_photo_relation     Av
-
 The output parameters are (*italic names* refer to the columns included in the summary ascii file):
 * *`Starname`*
 * *`Instrument`*
@@ -84,17 +82,12 @@ It is also possible to choose the columns to output using the `-columns` option.
 
 These are files created and used by SPECIES during the computation of the parameters, but should be deleted once the final results have been found. These are:
 
-\begin{enumerate}
-\item \verb+MOOG/abfind_starname_inst.par+
-\item \verb+MOOG/abfind_starname_inst_2.par+
-\item \verb+atm_models/starname_inst_n.atm+
-\item \verb+output/starname_inst_out.test+
-\item \verb+output/starname_inst.test+
-\item \verb+MOOG_linelist/lines.starname_inst.ares+
-\item \verb+MOOG/abfind_starname_inst_ab.par+
-\item \verb+MOOG/abfind_starname_inst_ab_2.par+
-\item \verb+atm_models/starname_inst_ab.atm+
-\item \verb+output/starname_inst_ab_out.test+
-\item \verb+output/starname_inst_ab.test+
-\item \verb+MOOG_linelist/lines.starname_inst_ab.ares+
-\end{enumerate}
+* `MOOGFEB2017/{ab_alias, ab_alias_2, alias_synth, abfind_alias_v, abfind_alias_v_2, ab_alias_ab, ab_alias_ab_2}.par`
+* `atm_models/{alias, alias_ab, alias_v}.atm`
+* `output/{alias, alias_out, alias_ab, alias_ab_out, alias_l, alias_li, alias_s, alias_sn}.test`
+* `MOOG_linelist/{lines.alias, lines.alias_ab, lines.alias_v}.txt`
+* `Spectra/alias_n.dat`
+
+`alias` is a 6-character random string, used as an alias for the starname during the computation. The alias used for each star is included in the debugging file for each star. `n` is just an integer.
+
+In the cases where an error occurs during the computation, SPECIES will just skip the star but the temporary files will not be deleted. You can then just manually delete them.
