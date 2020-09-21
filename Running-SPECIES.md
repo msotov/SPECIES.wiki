@@ -14,7 +14,7 @@ You can also add or modify some options for SPECIES, by adding them on the comma
 > # List of stars for which to compute the parameters
 > ```
 
-* `-inst`: Names of the instruments you want to use, separated by commas and in non-capital letters. Choices are `(harps, feros, hires, aat, coralie, uves, lconres)`. If "all" is included, spectra from all accepted instruments will be used. Default is "all".
+* `-inst`: Names of the instruments you want to use, separated by commas and in non-capital letters. Choices are `(all, harps, feros, hires, aat, coralie, uves, lconres)`. If "all" is included, spectra from all accepted instruments will be used. Default is "all".
 
 * `-ncores`: Number of cores to use. Default is 3.
 
