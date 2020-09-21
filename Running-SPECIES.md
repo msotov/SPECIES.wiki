@@ -25,7 +25,7 @@ Command | Default | Description
 `-no_debug`| | Option to avoid the creation of a debug file for each star, where the details of the computation will be stored.
 `-no_check_t`| | Option to avoid checking the temperature from SPECIES with the one obtained from photometric relations. The temperature from photometry will still be computed, but it won't be compared with the one obtained from SPECIES.
 `-file_colors` | `any_file.txt` | Name of the file with photometric colors. If they are not given, the colors will be retrieved from Vizier. 
-`-use_coords` | | Option to use the coordinates of the star, instead of its name, to look for the star colors.
+`-use_coords` | | Option to use the coordinates of the star, instead of its name, to look for the star colors. The coordinates will be taken from the fits header, or can be stored in a file and given by the user using the `-file_coords` option.
 `-file_coords` | `any_file.txt` | Name of the file with the coordinates of the stars (in deg). Used only if `-use_coords` was activated.
 `-mass_from_file` | | Option to load the chains created during a previous mass calculation, stored in `isochrones/*.h5`.
 `-no_vt_hold` | | Do not try to run the computation with `vt = 1.2 km/s` in the case it does not converge.
