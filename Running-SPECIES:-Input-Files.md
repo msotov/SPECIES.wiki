@@ -50,7 +50,7 @@ NG021676 | no | no | 4.0,5.0 | no
 
 Starname | Extinction | B | V | R | I | J | H | K | Bt | Vt | b | y | Parallax | RA | DEC | pmRA | pmDEC
 -------- | ---------- | - | - | - | - | - | - | - | -- | -- | - | - | -------- | -- | --- | ---- | -----
-HIP19483 | no 6.383 | 5.442 | no | no | 4.128 | 3.588 | 3.516 | no | no | no | no | 9.1010,0.1059 | 62.59383306 | -6.923825 | -0.091,0.135 | -11.616,0.083
+HIP19483 | no | 6.383 | 5.442 | no | no | 4.128 | 3.588 | 3.516 | no | no | no | no | 9.1010,0.1059 | 62.59383306 | -6.923825 | -0.091,0.135 | -11.616,0.083
 
 
 * **file coords**: File with coordinates for each star, in `deg`. The columns are `Starname`, `RA`, and `DEC`, all separated by spaces or tabs. The file header must include the name of the columns.
