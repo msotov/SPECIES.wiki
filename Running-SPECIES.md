@@ -9,6 +9,10 @@ python SPECIES.py
 
 You can also add or modify some options for SPECIES, by adding them on the command line. These are:
 
+Command | Default | Description
+------- | ------- | -----------
+`-starlist` | `any_star` | Name of the stars to use, separated by commas. If the list is too long, retrieve it from inside the code, in the part that says
+
 * `-starlist`: Name of the stars to use, separated by commas. If the list is too long, retrieve it from inside the code, in the part that says
 > ```
 > # List of stars for which to compute the parameters
